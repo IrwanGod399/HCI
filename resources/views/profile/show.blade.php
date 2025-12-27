@@ -5,7 +5,7 @@
     @include('layout/profilebar')
 
     <div class="">
-        <h2>Ganti Foto Profil</h2>
+        <h2>Change Avatar</h2>
 
         @if(session('success'))
             <div style="color: green;">{{ session('success') }}</div>
@@ -14,7 +14,7 @@
         <form action="{{ route('profile.updatePhoto') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div>
-                <label for="photo">Foto Baru:</label>
+                <label for="photo">New Avatar:</label>
                 <input type="file" name="photo" id="photo" accept="image/*" required onchange="previewPhoto(event)">
             </div>
 

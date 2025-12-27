@@ -1,8 +1,11 @@
 <div class="navbar-detail143104">
-    <div class="logo"><a href="{{route('home')}}" style="color: black;text-decoration: none;">Cage</a></div>
+    
+    <div class="logo">
+        <a href="{{route('home')}}" style="color: black;text-decoration: none;"><img src="{{ asset('image/logo.png') }}" alt="" style="width: auto;height: 30px;margin-top: -5px;"> Cage</a>
+    </div>
     <!-- <input type="text" placeholder="Search..."> -->
     <form action="{{ route('threads.search') }}" method="GET">
-        <input type="text" name="query" placeholder="Search..." value="{{ request('query') }}" style="width: 600px;">
+        <input type="text" id="search" name="query" placeholder="Search..." value="{{ request('query') }}" style="width: 600px;">
     </form>
 
 

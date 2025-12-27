@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MyForum - Auth</title>
+    <title>Cage</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='icon' type='image/png' href="{{ asset('image/logo.png') }}">
     <style>
         body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4; }
         .container { display: flex; justify-content: center; align-items: center; height: 100vh; }

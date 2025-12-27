@@ -3,7 +3,7 @@
 @section('content')
 <div style="display:flex;height: 100vh; overflow: hidden;background-color: white;">
     @include('layout/profilebar')
-    <div class="">
+    <div style="margin: 30px;margin-top: 0px;">
         <h2>Setting</h2>
 
         @if(session('success'))

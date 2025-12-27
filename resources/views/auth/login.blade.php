@@ -15,7 +15,7 @@
 </form>
 
 <a href="{{ url('/auth/google') }}">
-    <button class="btn-google">Contiune With
+    <button class="btn-google">Continue With
         <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google Logo" class="google-icon" />
     </button>
 </a>

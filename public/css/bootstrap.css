@@ -1611,12 +1611,14 @@ pre code {
   border: 1px solid #ccc;
 }
 /* Scroll container hanya tampilkan scrollbar saat hover */
+.xcxx {
+  display: none;
+}
 .scroll-container-detail143104 {
     overflow-y: auto;
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE/Edge */
 }
-
 .scroll-container-detail143104::-webkit-scrollbar {
     width: 0px;
 }
@@ -1674,7 +1676,7 @@ pre code {
 .container-question {
   max-width: 800px;
   margin: auto;
-  background: white;
+  background: #f9f9f9;
   border-radius: 10px;
   padding: 30px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.05);

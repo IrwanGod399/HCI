@@ -100,9 +100,9 @@
                     </div>
                     <div class="article-content">
                         <h3 class="article-title" style="margin-top: 0px;font-size: 12px;">
-                            <a href="{{ $article->get_link() }}" target="_blank">{{ $article->get_title() }}</a>
+                            <a href="{{ $article->permalink }}" target="_blank">{{ $article->title }}</a>
                         </h3>
-                        <small class="article-date">{{ $article->get_date('j F Y, H:i') }}</small>
+                        <small class="article-date">{{ $article->date }}</small>
                     </div>
                 </div>
             @endforeach

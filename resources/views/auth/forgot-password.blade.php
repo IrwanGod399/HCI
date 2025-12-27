@@ -7,11 +7,11 @@
     <div style="color: green;">{{ session('status') }}</div>
 @endif
 
-<form method="POST" action="{{ route('reset-password') }}">
+<form method="POST" action="{{ route('reset-password') }}" class="input-aw">
     @csrf
-    <input type="password" name="current_password" placeholder="Current Password" required><br><br>
-    <input type="password" name="new_password" placeholder="New Password" required><br><br>
-    <input type="password" name="new_password_confirmation" placeholder="Confirm New Password" required><br><br>
-    <button type="submit">Ubah Password</button>
+    <input type="password" name="current_password" placeholder="Current Password" required>
+    <input type="password" name="new_password" placeholder="New Password" required>
+    <input type="password" name="new_password_confirmation" placeholder="Confirm New Password" required>
+    <button type="submit" class="btn-ann">Change Password</button>
 </form>
 @endsection

@@ -7,83 +7,113 @@ use App\Models\Comment;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+
 class ThreadController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+public function index(Request $request)
     {
+        
         $queryInput = $request->input('query');
         $categoryId = $request->input('category_id');
         $order = $request->input('order');
+        
         $threadsQuery = Thread::query()->withCount('votes');
 
         if ($queryInput) {
             $threadsQuery->where(function ($q) use ($queryInput) {
                 $q->where('title', 'like', "%$queryInput%")
-                ->orWhere('description', 'like', "%$queryInput%");
+                  ->orWhere('description', 'like', "%$queryInput%");
             });
         }
 
         if ($categoryId) {
             $threadsQuery->where('category_id', $categoryId);
         }
+
         if ($order === 'popular') {
             $threadsQuery->orderBy('votes_count', 'desc');
         } else {
-            // default: latest
+            
             $threadsQuery->orderBy('created_at', 'desc');
         }
+
         if ($queryInput || $categoryId) {
             $threads = $threadsQuery->latest()->get();
         } else {
-            // Kalau tidak, ambil 10 thread terbaru
+            
             $threads = $threadsQuery->latest()->take(10)->get();
         }
 
         foreach ($threads as $thread) {
             $thread->base64Image = base64_encode($thread->image);
         }
-        $feedUrl = 'https://feeds.feedburner.com/TheHackersNews';
 
-        // Inisialisasi SimplePie untuk mengambil RSS feed
-        $feed = new SimplePie();
-        $feed->set_feed_url($feedUrl);
-        $feed->enable_cache(false);
-        $feed->init();
-        $feed->handle_content_type();
-        if ($feed->error()) {
-            dd($feed->error());
-        }
-        $articles = $feed->get_items();
-        $articles = array_slice($articles, 0);
-        foreach ($articles as $article) {
-            // Mencari tag <enclosure> untuk gambar
-            $enclosures = $article->get_enclosures();
+        $articles = Cache::remember('hacker_news_feed', 3600, function () {
+            $feedUrl = 'https://feeds.feedburner.com/TheHackersNews';
+            $feed = new \SimplePie();
+            $feed->set_feed_url($feedUrl);
             
-            // Jika tag enclosure ditemukan, simpan URL-nya
-            if (!empty($enclosures)) {
-                // Ambil URL pertama dari enclosure (biasanya adalah gambar)
-                $article->image_url = $enclosures[0]->get_link();
-            } else {
-                // Jika tidak ada enclosure, set image_url ke null
-                $article->image_url = null;
-            }
-        }
+            
+            $feed->enable_cache(false); 
+            
+            
+            $feed->set_curl_options([
+                CURLOPT_TIMEOUT => 5,
+                CURLOPT_CONNECTTIMEOUT => 5,
+                CURLOPT_SSL_VERIFYPEER => false 
+            ]);
 
+            $feed->init();
+            $feed->handle_content_type();
+
+            $cleanArticles = [];
+
+            
+            if (!$feed->error()) {
+                
+                $items = $feed->get_items(0, 6); 
+
+                foreach ($items as $item) {
+                    $imageUrl = null;
+                    $enclosures = $item->get_enclosures();
+                    
+                    if (!empty($enclosures)) {
+                        $imageUrl = $enclosures[0]->get_link();
+                    }
+
+                    
+                    
+                    $articleData = new \stdClass();
+                    $articleData->title = $item->get_title();
+                    $articleData->permalink = $item->get_permalink();
+                    $articleData->date = $item->get_date('j F Y'); 
+                    $articleData->image_url = $imageUrl;
+                    
+                    $cleanArticles[] = $articleData;
+                }
+            }
+
+            return $cleanArticles;
+        });
+
+        
+        
         $categories = Category::all();
 
-        return view('home', compact('threads','articles', 'categories','order'));
+        return view('home', compact('threads', 'articles', 'categories', 'order'));
     }
     
 
     public function store(Request $request) {
         $request->validate([
             'title' => 'required|string|max:255',
-            'category_id' => 'nullable|integer|exists:categories,id',  // pastikan kategori valid
+            'category_id' => 'nullable|integer|exists:categories,id',  
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // max 2MB dan harus file gambar
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', 
         ]);
         
         $question = new Thread();

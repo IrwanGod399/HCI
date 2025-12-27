@@ -35,5 +35,5 @@
 </form>
 
 
-<a href="{{ route('login') }}">Already have an account? Login</a>
+<a href="{{ route('login') }}" class="inss">Already have an account? Login</a>
 @endsection

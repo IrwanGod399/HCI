@@ -14,7 +14,7 @@
             <div class="tag-button-question">
                 <input type="file" name="image" class="question-ttile3226">
             </div>
-            <div>
+            <div style="padding-bottom: 9px;">
                 <select class="input-question-category" id="categorySelect" name="category_id" style="width: 200px;">   
                     <option value="">Select Category</option>
                     <option value="1">Mobile Pentest</option>

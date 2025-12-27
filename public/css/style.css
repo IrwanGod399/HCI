@@ -15,10 +15,14 @@ hr {
     background-color: #fff;
 }
 
-
+.post-header1 {
+    display: flex;
+    align-items: center; 
+    gap: 10px;            
+    margin-bottom: 10px;
+}
 .comment-content143104,.comment-box div {
   word-wrap: break-word;   /* Bisa juga pakai: overflow-wrap: break-word; */
-  word-break: break-word;  /* atau word-break: break-all; tergantung kebutuhan */
   white-space: normal;     /* agar teks bisa wrap ke baris baru */
 }
 .font-size14 {
@@ -1044,25 +1048,36 @@ hr {
 
 /*side bar*/
 
-.sidebar97239 {
-    margin-top: 70px;
+.user-icon, .home-icon, .settings-icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--icon-color);
+}
+.sidebar {
+    transform: translateY(-130px);
+    height: 180px;
+    width: 60px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-.status-part3821 {
-    background-color: #fff;
-    padding: 15px;
-    -webkit-box-shadow: 0px 0px 13px -3px;
-            box-shadow: 0px 0px 13px -3px;
+.sidebar-icon {
+    width: 30px;
+    height: 30px;
+    fill: var(--icon-color);
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
-.status-part3821 h4 {
-    color: #FF7361;
-    font-weight: bold;
-    font-family: serif;
-    border-bottom: 2px solid #eaeaeb;
-    padding-bottom: 10px;
+.sidebar-icon:hover {
+    transform: scale(1.1);
 }
-
 
 /*categori part*/
 

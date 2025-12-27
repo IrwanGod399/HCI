@@ -4,7 +4,7 @@
 <div style="display:flex;height: 100vh; overflow: hidden;background-color: white;">
     @include('layout/profilebar')
     <div style="display:flex;height: 100vh; overflow: hidden;background-color: white;flex:1">
-        <div class="col-md-9 scroll-container-detail143104" style="overflow-y: auto;height: 90vh;background-color: white;">
+        <div class="col-md-9 scroll-container-detail143104" style="overflow-y: auto;height: 90vh;background-color: white;padding-top:30px;">
             <div id="main" style="margin: 0px;">
                 <section id="content1">
                     <div class="article-container" style="height: auto;display: block;">
@@ -47,11 +47,7 @@
                             <div class="comment-box">
                                 <textarea name="comment" class="comment-input" placeholder="Write a comment..."></textarea>
                                 <input type="hidden" name="thread_id" value="{{ $threads->id }}">
-                                <div class="comment-actions">
-                                    <div class="buttons">
-                                        <button type="submit" class="comment-button">Comment</button>
-                                    </div>
-                                </div>
+                                <button type="submit" class="comment-button">Comment</button>
                             </div>
                         </form>
                         <hr>
@@ -92,11 +88,7 @@
                                                 <input type="hidden" name="parent_id" value="{{ $comment->id }}">
                                                 <input type="hidden" name="thread_id" value="{{ $threads->id }}">
                                                 <textarea class="comment-input" name="comment" placeholder="Balas komentar ini"></textarea>
-                                                <div class="comment-actions">
-                                                    <div class="buttons">
-                                                        <button type="submit" class="comment-button">Kirim Balasan</button>
-                                                    </div>
-                                                </div>
+                                                <button type="submit" class="comment-button">Reply</button>
                                             </div>
                                         </form>
                                     </div>
@@ -140,6 +132,7 @@ if ('scrollRestoration' in history) {
 history.scrollRestoration = 'manual'; 
 }
 </script>
+
 <script>
     $('#commentForm').submit(function(e) {
         e.preventDefault(); // mencegah form reload
